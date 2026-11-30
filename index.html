@@ -405,6 +405,23 @@ a.br-more{text-underline-offset:3px}
 .aio blockquote.ours{font-weight:500; color:#fff; padding-left:14px; border-left:3px solid var(--orange)}
 .aio-img{background-color:#fff; background-repeat:no-repeat; background-size:215% auto; background-position:17% 0; min-height:380px}
 @media (max-width:980px){ .aio-img{min-height:260px; background-size:230% auto} }
+/* sentiment, before and during */
+.tones{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:22px; align-items:stretch}
+.tone{border-radius:18px; padding:30px 32px 34px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+.tone.now{background:var(--black); border-color:var(--black); color:#fff}
+.tone-k{font:700 22px/1.1 var(--display); letter-spacing:-.02em}
+.tone-s{margin-top:6px; font-size:14.5px; color:var(--muted); min-height:2.9em}
+.tone.now .tone-s{color:var(--bar-sub)}
+.tone-n{display:flex; gap:40px; margin:22px 0 26px}
+.tone-n dd{font:800 clamp(56px,6.4vw,88px)/.9 var(--display); letter-spacing:-.05em; font-variant-numeric:lining-nums tabular-nums}
+.tone-n dt{margin-top:8px; font-size:14.5px; font-weight:600; color:var(--muted)}
+.tone.was .neg dd{color:var(--ink)} .tone.was .pos dd{color:var(--muted)}
+.tone.now .neg dd{color:var(--orange)} .tone.now .pos dd{color:#fff}
+.tone.now .neg dt{color:var(--orange)} .tone.now dt{color:var(--bar-sub)}
+.tone .dots{max-width:none; grid-template-columns:repeat(13,1fr); gap:7px}
+.tone.now .sN{--c:#3a332d} .tone.now .sG{--c:#fff}
+.tone-arrow{align-self:center; font-size:34px; color:var(--orange)}
+@media (max-width:980px){ .tones{grid-template-columns:1fr} .tone-arrow{justify-self:center; transform:rotate(90deg)} }
 @media print{ .thread{break-inside:auto} }
 .pull-img img{object-position:left top}
 
@@ -418,7 +435,7 @@ a.br-more{text-underline-offset:3px}
   </div>
   <dl class="hero-stats"><div><dt>Views on Reddit</dt><dd>245.7K</dd><p>across 9 threads in five weeks</p></div><div><dt>Mentions of the surgeon</dt><dd>20</dd><p>posts and comments naming him in November</p></div><div><dt>Page-one rankings</dt><dd>30</dd><p>across 25 Google searches</p></div><div><dt>First in their section</dt><dd>15</dd><p>the first result Google shows</p></div></dl>
 </header>
-<nav class="nav" aria-label="Sections"><div class="nav-in"><a href="#why">Reddit</a><a href="#before">Mentions</a><a href="#reddit">On Reddit</a><a href="#search">On Google</a><a href="#ai">AI answers</a><a href="#reach">Views</a><a href="#posts">Threads</a><a href="#comments">Comments</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="nav-in"><a href="#why">Reddit</a><a href="#before">Sentiment</a><a href="#reddit">On Reddit</a><a href="#search">On Google</a><a href="#ai">AI answers</a><a href="#reach">Views</a><a href="#posts">Threads</a><a href="#comments">Comments</a></div></nav>
 
 <section class="dark" id="why"><div class="wrap">
   <div class="sec-head">
@@ -430,16 +447,16 @@ a.br-more{text-underline-offset:3px}
 
 <section class="paper" id="before"><div class="wrap">
   <div class="sec-head">
-    <h2>In November, Reddit named Dr. Burak Tuncer 20 times.</h2>
-    <p>Our monitoring caught 9 posts and 11 comments that name him between 1 and 29 Nov, in 10 communities.</p>
+    <h2>Not one negative mention since the pilot began.</h2>
+    <p>We read every Reddit post and comment about Esteworld and Dr. Burak Tuncer, and scored each one. Before the pilot, the negative ones outnumbered the positive. During it, there were none.</p>
   </div>
-  <div class="blk first">
-    <h3>How the mentions read</h3>
-    <div class="sent"><div class="sent-r"><p><strong>November</strong>, 23 posts and comments naming Esteworld or Dr. Burak Tuncer</p><div class="dots"><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i></div></div><div class="sent-r"><p><strong>Before the pilot</strong>, 26 hair transplant posts naming Esteworld, 2017 to Oct 2026</p><div class="dots"><i class="sP"></i><i class="sP"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sG"></i><i class="sG"></i><i class="sG"></i></div></div></div>
-    <ul class="where-leg dots-leg"><li class="sP">positive</li><li class="sN">neutral</li><li class="sG">negative</li></ul>
-    <p class="blk-p">We read every mention and scored it ourselves. In November, 17 of 23 were positive and none were negative. Of the 26 earlier hair transplant posts our monitoring found for the clinic&#x27;s name, 2 were positive and 3 were negative.</p>
+  <div class="tones">
+    <div class="tone was"><p class="tone-k">Before the pilot</p><p class="tone-s">26 hair transplant posts about Esteworld, 2017 to Oct 2026</p><dl class="tone-n"><div class="neg"><dd>3</dd><dt>negative</dt></div><div class="pos"><dd>2</dd><dt>positive</dt></div></dl><div class="dots"><i class="sP"></i><i class="sP"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sG"></i><i class="sG"></i><i class="sG"></i></div></div>
+    <span class="tone-arrow" aria-hidden="true">&rarr;</span>
+    <div class="tone now"><p class="tone-k">During the pilot</p><p class="tone-s">23 posts and comments about Esteworld or Dr. Burak Tuncer, Nov 2026</p><dl class="tone-n"><div class="neg"><dd>0</dd><dt>negative</dt></div><div class="pos"><dd>17</dd><dt>positive</dt></div></dl><div class="dots"><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sP"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i><i class="sN"></i></div></div>
   </div>
-  <p class="fine">Source: M81 brand monitoring. Live tracking began on 1 Nov 2026 and captured 4,322 posts and comments by 29 Nov. A post counts when its title or body names the clinic or surgeon, and a comment counts when its own text does. The earlier posts were found by searching Reddit for the clinic&#x27;s name, so a post that names only the surgeon, and any earlier comment, is not among them. Posts about rhinoplasty, laser and other procedures, and the clinic&#x27;s own promotional posts, are left out of the sentiment count.</p>
+  <ul class="where-leg dots-leg"><li class="sP">positive</li><li class="sN">neutral</li><li class="sG">negative</li></ul>
+  <p class="fine">Source: M81 brand monitoring, scored by M81. Hair transplant mentions only: posts about rhinoplasty, laser and other procedures, and the clinic&#x27;s own promotional posts, are left out. The earlier posts were found by searching Reddit for the clinic&#x27;s name, so they do not include comments or posts that name only the surgeon.</p>
 </div></section>
 
 <section class="paper" id="reddit"><div class="wrap">
